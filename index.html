@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italo Corvetto · Videojuegos y experiencias jugables</title>
+<meta name="description" content="Videojuegos para el navegador hechos a medida: concepto, arte, desarrollo y publicación. Portafolio de Italo Corvetto.">
+<meta property="og:title" content="Italo Corvetto · Videojuegos y experiencias jugables">
+<meta property="og:description" content="Juegos que se abren con un link, sin instalar nada. Cuatro proyectos jugables.">
+<meta property="og:image" content="https://talocs.github.io/portafolio/img/gdm-kart.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel:#f5f2ec; --papel-2:#ebe6dc; --tinta:#1d211f; --gris:#5b605c; --linea:#d6d0c4;
+    --acento:#2e5e4a; --acento-claro:#e3ece6;
+    --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--papel);color:var(--tinta);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .envoltura{max-width:1120px;margin:0 auto;padding:0 28px}
+
+  /* cabecera */
+  header{border-bottom:1px solid var(--linea)}
+  header .envoltura{display:flex;justify-content:space-between;align-items:center;height:68px}
+  .firma{font-family:var(--serif);font-size:19px;font-weight:600;text-decoration:none;letter-spacing:-.01em}
+  nav a{font-size:14px;color:var(--gris);text-decoration:none;margin-left:26px}
+  nav a:hover{color:var(--tinta)}
+
+  /* portada */
+  .portada{padding:96px 28px 80px}
+  .etiqueta{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--acento)}
+  .portada h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,66px);line-height:1.06;letter-spacing:-.02em;margin:18px 0 28px;max-width:16ch}
+  .portada h1 em{font-style:italic;color:var(--acento)}
+  .portada p{font-size:19px;color:var(--gris);max-width:60ch}
+  .datos{display:flex;gap:44px;flex-wrap:wrap;margin-top:52px;padding-top:28px;border-top:1px solid var(--linea)}
+  .datos div{font-size:14px;color:var(--gris);max-width:22ch}
+  .datos b{display:block;font-family:var(--serif);font-size:30px;font-weight:400;color:var(--tinta);line-height:1.1;margin-bottom:4px}
+
+  /* secciones */
+  section{padding:84px 0;border-top:1px solid var(--linea)}
+  .cabeza{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:end;margin-bottom:48px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,42px);line-height:1.1;letter-spacing:-.015em}
+  .cabeza p{color:var(--gris)}
+
+  /* proyectos */
+  .proyectos{display:grid;grid-template-columns:repeat(2,1fr);gap:36px}
+  .proyecto{background:#fff;border:1px solid var(--linea);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+  .proyecto .foto{display:block;aspect-ratio:16/9;overflow:hidden;background:#111;position:relative}
+  .proyecto .foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .proyecto .foto.pixel img{image-rendering:pixelated}
+  .proyecto:hover .foto img{transform:scale(1.025)}
+  .cuerpo{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+  .meta{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+  .proyecto h3{font-family:var(--serif);font-weight:600;font-size:26px;letter-spacing:-.01em;margin-bottom:10px}
+  .proyecto p{color:#3b403d;font-size:15.5px}
+  .rasgos{list-style:none;margin:16px 0 22px;font-size:14.5px;color:var(--gris)}
+  .rasgos li{padding:5px 0 5px 18px;position:relative;border-top:1px dashed var(--linea)}
+  .rasgos li:first-child{border-top:0}
+  .rasgos li::before{content:'';position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--acento)}
+  .pie-proyecto{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  .plataformas{font-size:13px;color:var(--gris)}
+  .boton{display:inline-flex;align-items:center;gap:8px;background:var(--tinta);color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:11px 20px;border-radius:999px;transition:background .2s}
+  .boton:hover{background:var(--acento)}
+  .boton svg{width:14px;height:14px}
+
+  /* servicios */
+  .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--linea)}
+  .servicio{padding:30px 28px 30px 0;border-bottom:1px solid var(--linea)}
+  .servicio:not(:nth-child(3n)){border-right:1px solid var(--linea)}
+  .servicio:not(:nth-child(3n+1)){padding-left:28px}
+  .servicio .num{font-family:var(--serif);font-size:15px;color:var(--acento)}
+  .servicio h3{font-size:17px;font-weight:600;margin:10px 0 8px}
+  .servicio p{font-size:15px;color:var(--gris)}
+
+  /* proceso */
+  .proceso{background:var(--papel-2)}
+  .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:paso}
+  .paso{border-top:2px solid var(--tinta);padding-top:18px}
+  .paso h3{font-family:var(--serif);font-weight:600;font-size:21px;margin-bottom:8px}
+  .paso h3::before{counter-increment:paso;content:'0' counter(paso);display:block;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--acento);margin-bottom:10px}
+  .paso p{font-size:15px;color:var(--gris)}
+
+  /* perfil */
+  .perfil{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+  .perfil p{color:#3b403d;font-size:17px;margin-bottom:16px;max-width:62ch}
+
+  /* contacto */
+  .contacto{background:var(--tinta);color:var(--papel);border-top:0;padding:96px 0}
+  .contacto h2{color:#fff;max-width:18ch}
+  .contacto p{color:#b9beb9;margin:20px 0 34px;max-width:52ch;font-size:17px}
+  .contacto .boton{background:var(--papel);color:var(--tinta);font-size:16px;padding:14px 26px}
+  .contacto .boton:hover{background:var(--acento-claro)}
+  footer{background:var(--tinta);color:#8b918c;font-size:13px;border-top:1px solid #343a37}
+  footer .envoltura{padding-top:26px;padding-bottom:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    .cabeza,.perfil{grid-template-columns:1fr;gap:16px}
+    .proyectos{grid-template-columns:1fr}
+    .servicios{grid-template-columns:1fr}
+    .servicio,.servicio:not(:nth-child(3n+1)){padding:24px 0;border-right:0 !important}
+    .pasos{grid-template-columns:1fr 1fr}
+    nav{display:none}
+    .portada{padding:64px 28px 56px}
+    section{padding:64px 0}
+  }
+  @media (max-width:520px){ .pasos{grid-template-columns:1fr} .cuerpo{padding:22px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="envoltura">
+    <a class="firma" href="#">Italo Corvetto</a>
+    <nav>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="envoltura portada">
+    <div class="etiqueta">Videojuegos y experiencias jugables</div>
+    <h1>Juegos que se abren con un link y se <em>entienden jugando</em>.</h1>
+    <p>Diseño y desarrollo videojuegos a medida para el navegador: sin instalar nada, listos para compartir por web, redes o un código QR. Vengo de la dirección y producción audiovisual, así que cada juego se piensa como una pieza de comunicación, con concepto, identidad visual y un público concreto.</p>
+    <div class="datos">
+      <div><b>4</b>proyectos jugables en esta página</div>
+      <div><b>0</b>instalaciones: todo corre en el navegador</div>
+      <div><b>2D y 3D</b>pixel art y 3D low poly, hechos a la medida de cada proyecto</div>
+    </div>
+  </div>
+
+  <section id="proyectos">
+    <div class="envoltura">
+      <div class="cabeza">
+        <h2>Proyectos</h2>
+        <p>Una selección de juegos hechos para bandas independientes. Cada uno tiene su propio motor, su propia estética y sus propias reglas. Todos se pueden jugar ahora mismo, desde esta página.</p>
+      </div>
+
+      <div class="proyectos">
+
+        <article class="proyecto">
+          <a class="foto" href="juegos/gdm/kart.html"><img src="img/gdm-kart.jpg" alt="GDM Kart: carrera de karts en un circuito en Marte" loading="lazy"></a>
+          <div class="cuerpo">
+            <div class="meta">Carreras 3D · Para la banda Gente de Marte</div>
+            <h3>GDM Kart</h3>
+            <p>Un juego de karts que recorre locaciones reales del Perú, de la Playa Los Yuyos a las Dunas de Huacachina, el Nevado Pastoruri, los Pantanos de Villa y el Volcán Misti.</p>
+            <ul class="rasgos">
+              <li>10 circuitos, cada uno con su paisaje y su clima</li>
+              <li>5 corredores y objetos que se lanzan durante la carrera</li>
+              <li>Avanza quien llega al podio: el siguiente circuito se desbloquea</li>
+            </ul>
+            <div class="pie-proyecto">
+              <span class="plataformas">Computadora · celular · mando PS4</span>
+              <a class="boton" href="juegos/gdm/kart.html">Jugar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <a class="foto" href="juegos/gdm/orbita-cero.html"><img src="img/orbita-cero.jpg" alt="Órbita Cero: duelo de robots sobre una plataforma orbital" loading="lazy"></a>
+          <div class="cuerpo">
+            <div class="meta">Combate 3D · Para la banda Gente de Marte</div>
+            <h3>Órbita Cero</h3>
+            <p>Duelo de robots sobre una arena que se desmorona por partes. Cuando tu robot cae, el piloto sale eyectado y tiene que correr a pie hasta la cápsula de reserva.</p>
+            <ul class="rasgos">
+              <li>3 duelos en escenarios distintos</li>
+              <li>3 unidades por bando, cada una más débil que la anterior</li>
+              <li>La arena se achica: el escenario es parte de la estrategia</li>
+            </ul>
+            <div class="pie-proyecto">
+              <span class="plataformas">Computadora · celular · mando PS4</span>
+              <a class="boton" href="juegos/gdm/orbita-cero.html">Jugar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <a class="foto pixel" href="https://talocs.github.io/mutant-geisha/"><img src="img/mutant-geisha.jpg" alt="Mutant Geisha: pelea en un callejón con faroles" loading="lazy"></a>
+          <div class="cuerpo">
+            <div class="meta">Beat 'em up en pixel art · Para la banda Mutant Geisha</div>
+            <h3>Mutant Geisha</h3>
+            <p>Un juego de peleas callejeras con los integrantes de la banda como protagonistas, inspirado en el arte de la banda y en criaturas del folclor japonés.</p>
+            <ul class="rasgos">
+              <li>3 personajes jugables, cada uno con ataques especiales propios</li>
+              <li>3 niveles: un callejón, un túnel recorrido en moto y el escenario del concierto</li>
+              <li>Jefe distinto al final de cada nivel</li>
+            </ul>
+            <div class="pie-proyecto">
+              <span class="plataformas">Computadora · celular</span>
+              <a class="boton" href="https://talocs.github.io/mutant-geisha/">Jugar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="proyecto">
+          <a class="foto pixel" href="juegos/vaquero-jurasico/"><img src="img/vaquero-jurasico.jpg" alt="Vaquero Jurásico: un vaquero junto a un dinosaurio en un cañón al atardecer" loading="lazy"></a>
+          <div class="cuerpo">
+            <div class="meta">Acción en pixel art · Para el EP de la banda Vate</div>
+            <h3>Vaquero Jurásico</h3>
+            <p>Un vaquero de poncho y chullo que puede bajarse y subirse a cuatro tipos de dinosaurio. Cada montura cambia por completo cómo se juega: una resiste, otra salta, otra vuela y otra se cubre con un escudo.</p>
+            <ul class="rasgos">
+              <li>3 niveles encadenados: un cañón, un tren blindado y un cráter</li>
+              <li>Saltos y obstáculos trazados según lo que puede hacer cada montura</li>
+              <li>Jefe final en el último nivel</li>
+            </ul>
+            <div class="pie-proyecto">
+              <span class="plataformas">Computadora (teclado)</span>
+              <a class="boton" href="juegos/vaquero-jurasico/">Jugar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="envoltura">
+      <div class="cabeza">
+        <h2>Qué puedo hacer por tu proyecto</h2>
+        <p>Para marcas, instituciones, campañas, colegios, museos, bandas o cualquier equipo que quiera contar algo de una forma que la gente recuerde.</p>
+      </div>
+      <div class="servicios">
+        <div class="servicio"><div class="num">01</div><h3>Juegos a medida</h3><p>Desde un minijuego para una campaña hasta una serie de niveles, con el género y el tono que pida el proyecto.</p></div>
+        <div class="servicio"><div class="num">02</div><h3>Aprender jugando</h3><p>Mecánicas pensadas para que el mensaje se entienda haciendo, no leyendo: la regla del juego es la idea que se quiere transmitir.</p></div>
+        <div class="servicio"><div class="num">03</div><h3>Identidad visual propia</h3><p>Pixel art o 3D low poly diseñados para cada proyecto, a partir de sus referencias, su paleta y su público.</p></div>
+        <div class="servicio"><div class="num">04</div><h3>Listo para compartir</h3><p>Un link que se abre en el navegador, para web, redes sociales o QR. También en versión de un solo archivo para eventos o proyecciones sin internet.</p></div>
+        <div class="servicio"><div class="num">05</div><h3>Del juego al video</h3><p>Reels y avances con gameplay real para difundir la experiencia en redes, con montaje al ritmo de la música.</p></div>
+        <div class="servicio"><div class="num">06</div><h3>Pruebas y ajuste</h3><p>La dificultad se mide jugando y se ajusta con datos, para que el reto sea parejo y nadie se quede trabado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso" class="proceso">
+    <div class="envoltura">
+      <div class="cabeza">
+        <h2>Cómo trabajo</h2>
+        <p>Igual que en una producción audiovisual: se define la idea antes de rodar y se prueba antes de entregar.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso"><h3>Concepto</h3><p>Objetivo, público y mensaje. Se elige el género de juego que mejor los cuenta.</p></div>
+        <div class="paso"><h3>Prototipo jugable</h3><p>Una primera versión corta para probar la mecánica central antes de invertir en arte.</p></div>
+        <div class="paso"><h3>Producción</h3><p>Arte, niveles, sonido y textos. Revisiones con el equipo en un link siempre actualizado.</p></div>
+        <div class="paso"><h3>Publicación</h3><p>Pruebas en computadora y celular, publicación en línea y material para difundirlo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perfil">
+    <div class="envoltura perfil">
+      <h2>Sobre mí</h2>
+      <div>
+        <p>Soy Italo Corvetto, licenciado en Ciencias de la Comunicación y comunicador audiovisual especializado en dirección y producción. He trabajado en coberturas de eventos, videoclips y contenido publicitario para redes sociales.</p>
+        <p>Los videojuegos son la extensión natural de ese trabajo: la misma atención al concepto, al ritmo y a la imagen, pero con un público que no solo mira, sino que participa.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto">
+    <div class="envoltura">
+      <h2>¿Tienes una idea que se podría jugar?</h2>
+      <p>Cuéntame qué quieres comunicar y a quién. Te respondo con una propuesta de juego, tiempos y alcance.</p>
+      <a class="boton" href="mailto:italocsch@gmail.com?subject=Proyecto%20de%20videojuego">italocsch@gmail.com</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span>© 2026 Italo Corvetto</span>
+    <span>La música, los nombres y el arte original de cada banda pertenecen a sus autores.</span>
+  </div>
+</footer>
+
+</body>
+</html>
