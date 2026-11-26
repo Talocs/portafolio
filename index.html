@@ -68,6 +68,17 @@
   .boton:hover{background:var(--acento)}
   .boton svg{width:14px;height:14px}
 
+  /* capacitación */
+  .cap-grid{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}
+  .cap-dato{font-size:15px;color:var(--gris);border-top:2px solid var(--tinta);padding-top:18px}
+  .cap-dato b{display:block;font-family:var(--serif);font-size:64px;font-weight:400;line-height:1;color:var(--acento);margin-bottom:12px}
+  .cap-lista{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .cap-lista li{border-top:1px solid var(--linea);padding-top:18px}
+  .cap-lista h3{font-family:var(--serif);font-weight:600;font-size:19px;margin-bottom:8px}
+  .cap-lista p{font-size:15px;color:var(--gris)}
+  .nota{margin-top:40px;font-size:13px;color:var(--gris);font-style:italic}
+  @media (max-width:860px){ .cap-grid,.cap-lista{grid-template-columns:1fr;gap:24px} }
+
   /* servicios */
   .servicios{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--linea)}
   .servicio{padding:30px 28px 30px 0;border-bottom:1px solid var(--linea)}
@@ -118,6 +129,7 @@
     <a class="firma" href="#">Italo Corvetto</a>
     <nav>
       <a href="#proyectos">Proyectos</a>
+      <a href="#capacitacion">Capacitación</a>
       <a href="#servicios">Servicios</a>
       <a href="#proceso">Proceso</a>
       <a href="#contacto">Contacto</a>
@@ -222,6 +234,24 @@
     </div>
   </section>
 
+  <section id="capacitacion" class="capacitacion">
+    <div class="envoltura">
+      <div class="cabeza">
+        <h2>También en capacitación</h2>
+        <p>Además de juegos, he diseñado y desarrollado experiencias de aprendizaje para la formación de equipos en una empresa internacional de educación: del guion instruccional a la pieza interactiva publicada en su plataforma de e‑learning.</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap-dato"><b>12</b>simulaciones interactivas para 6 módulos de formación, en ventas, atención al cliente y marketing</div>
+        <ul class="cap-lista">
+          <li><h3>Ver el contraste</h3><p>La misma situación resuelta de dos formas, lado a lado, para que el participante descubra por sí mismo qué cambia el resultado.</p></li>
+          <li><h3>Practicar decidiendo</h3><p>Conversaciones simuladas en las que el participante elige qué decir y ve la reacción de su interlocutor a cada decisión.</p></li>
+          <li><h3>Del storyboard a la plataforma</h3><p>Cada módulo parte de un storyboard con contenido, actividades y evaluaciones, y termina como pieza interactiva integrada a la plataforma del cliente.</p></li>
+        </ul>
+      </div>
+      <p class="nota">Por acuerdo de confidencialidad, estos materiales no se muestran públicamente.</p>
+    </div>
+  </section>
+
   <section id="servicios">
     <div class="envoltura">
       <div class="cabeza">
@@ -258,7 +288,7 @@
     <div class="envoltura perfil">
       <h2>Sobre mí</h2>
       <div>
-        <p>Soy Italo Corvetto, licenciado en Ciencias de la Comunicación y comunicador audiovisual especializado en dirección y producción. He trabajado en coberturas de eventos, videoclips y contenido publicitario para redes sociales.</p>
+        <p>Soy Italo Corvetto, licenciado en Ciencias de la Comunicación y comunicador audiovisual especializado en dirección y producción. He trabajado en coberturas de eventos, videoclips y contenido publicitario para redes sociales, y en diseño instruccional para la formación de equipos.</p>
         <p>Los videojuegos son la extensión natural de ese trabajo: la misma atención al concepto, al ritmo y a la imagen, pero con un público que no solo mira, sino que participa.</p>
       </div>
     </div>
